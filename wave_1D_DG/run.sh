@@ -4,6 +4,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=96
 
+mkdir -p data snapshot movie
 for ne in 50 100 200 400 800;
 do  
     g++ -O2 -DNe=$ne wave.cpp -lm
