@@ -1,12 +1,16 @@
-# outoputs
+# outputs
 a.out
 *.o
 *.dat
 *.png
 *.mp4
+*.csv
+run
+run_tmp.sh
 
-slurm-*.out
+run.sh.o*
 movie/
-snapshot/
+frames/
 data/
-conv.py
+
+
