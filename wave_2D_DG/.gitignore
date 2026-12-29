@@ -1,0 +1,22 @@
+# outputs
+build
+*.o
+run
+
+results
+results/frames
+results/h5
+resutls/movie
+*.png
+*.mp4
+*.csv
+
+
+run
+run_miyabi.sh
+run.sh.o*
+run_miyabi.sh.o*
+
+wave.c
+
+
