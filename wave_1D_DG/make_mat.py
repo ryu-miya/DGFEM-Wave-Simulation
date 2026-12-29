@@ -48,7 +48,7 @@ def gauss_legendre(p: int, Np: int, x_node:np.ndarray):
 
 if __name__ == "__main__":
     os.makedirs("basis", exist_ok=True)
-    for p in range(1,9): # P = 1 ~ 8
+    for p in range(1,5): # P = 1 ~ 8
         Np = p + 1
         x_node = set_node(Np)
         M,S = gauss_legendre(p, Np, x_node)
