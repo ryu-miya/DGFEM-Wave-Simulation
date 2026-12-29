@@ -2,11 +2,13 @@
 #include<stdlib.h>
 #include"mesh.h"
 
-Mesh *create_mesh(int ne, double L, MeshType type){
+Mesh *create_mesh(int np, int ne, double L, MeshType type){
     Mesh *mesh = malloc(sizeof *mesh);
+    mesh->np = np;
     mesh->ne = ne;
+    mesh->L = L;
     mesh->xe = malloc((ne+1)*sizeof *mesh->xe);
-    mesh->h = malloc(ne+sizeof *mesh->xe);
+    mesh->h = malloc(ne * sizeof *mesh->h);
     if (mesh->xe == NULL || mesh->h == NULL){
         fprintf(stderr, "mesh: out of memory\n");
         exit(1);
@@ -21,7 +23,7 @@ Mesh *create_mesh(int ne, double L, MeshType type){
         break;
     case MESH_CUSTOM:
         for (int e = 0; e < ne; e++){
-            if (e >= ne/4 && e <= 3*ne/4){
+            if (e >= ne/4 && e < 3*ne/4){
                 mesh->xe[e+1] = mesh->xe[e] + 2.0;
             } else{
                 mesh->xe[e+1] = mesh->xe[e] + 1.0;

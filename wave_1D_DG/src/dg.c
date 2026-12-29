@@ -23,7 +23,7 @@ static double fixed_end(const Params *params, double x){
     return copysign(gaussian(params, fabs(x)), x);
 }
 
-double analytical_sol(const Params *params, int n, const double *x, double t, double *u_ana){
+void analytical_sol(const Params *params, int n, const double *x, double t, double *u_ana){
     const double c = params->C;
     for (int i = 0; i < n; i++){
         u_ana[i] = 0.5 * (fixed_end(params, (x[i]-c*t)) + fixed_end(params, (x[i]+c*t)));

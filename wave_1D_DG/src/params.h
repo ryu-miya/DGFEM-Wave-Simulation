@@ -1,6 +1,6 @@
 #ifndef PARAMS_H
 #define PARAMS_H
-typedef struct {
+typedef struct{
     double L;
     double L_inv;
     double C;

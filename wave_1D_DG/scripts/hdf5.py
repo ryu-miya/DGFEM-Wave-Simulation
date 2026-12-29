@@ -2,8 +2,8 @@ import argparse
 import os
 import h5py
 import matplotlib
-import matplotlib.pyplot as plt
 matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 
 COLOR_NUM = "#257de0"
@@ -11,13 +11,13 @@ COLOR_ANA = "#f47230"
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("-f",default="wave.h5") 
+    ap.add_argument("-f", required=True) 
     ap.add_argument("-o", "--outdir", default="frames")
     ap.add_argument("--interval", type=int, default=1)
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     with h5py.File(args.f, "r") as f:
-        x = f["x"]["x"][...]
+        x = f["x"][...]
         params = dict(f["params"].attrs) if "params" in f else {}
         p = int(params.get("p", x.shape[1] - 1))
         ne = int(params.get("ne", x.shape[0]))
@@ -30,7 +30,7 @@ def main():
 
         fig, ax = plt.subplots(figsize=(8,4))
         line,  = ax.plot([], [], color=COLOR_NUM, lw=2, label="numerical (DG)")
-        line_analytical, = ax.plot([], [], color=COLOR_ANA, lw=2, ls="--", label="analytical")
+        line_ana, = ax.plot([], [], color=COLOR_ANA, lw=2, ls="--", label="analytical")
         ax.set_xlim(x.min(), x.max())
         ax.set_ylim(-ylim, ylim)
         ax.set_xlabel("x [m]")
@@ -44,11 +44,11 @@ def main():
         for n, name in enumerate(steps):
             g = f[name]
             t = float(g.attrs["t"])
-            u = np.hstack([g["u"][...], np.full((ne, 1), np.nan)])
-            u_analytical = np.hstack([g["u_analytical"][...], np.full((ne, 1), np.nan)])
+            u = np.hstack([g["u"][...], np.full((ne, 1), np.nan)]).ravel()
+            u_ana = np.hstack([g["u_ana"][...], np.full((ne, 1), np.nan)]).ravel()
 
     
-            line_analytical.set_data(xb, u_analytical)
+            line_ana.set_data(xb, u_ana)
             line.set_data(xb, u)
             title.set_text(f"t = {t:.6f} s (P = {p}, Ne = {ne})")
 

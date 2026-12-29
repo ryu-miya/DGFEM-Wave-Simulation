@@ -6,13 +6,13 @@
 #include<gsl/gsl_matrix.h>
 #include<gsl/gsl_permutation.h>
 
-void set_node(int np, double *x_node){
+void set_node(int np, double x_node[np]){
     for (int i = 0; i < np; i++){
         x_node[i] = -1 + 2.0*(double)i/(np-1);
     }
 }
 
-double lagrange(int i, int np, double x, double x_node[np]){
+static double lagrange(int i, int np, double x, double x_node[np]){
     double ans = 1.0;
     for (int j = 0; j < np; j++){
         if (j == i) continue;
@@ -22,7 +22,7 @@ double lagrange(int i, int np, double x, double x_node[np]){
     return ans;
 }
 
-double dlagrange(int i, int np, double x, double *x_node){
+static double dlagrange(int i, int np, double x, double x_node[np]){
     double ans = 0.0;
     for (int j = 0; j < np; j++){
         if (j == i) continue;
@@ -37,7 +37,7 @@ double dlagrange(int i, int np, double x, double *x_node){
     return ans;
 }
 
-int gauss_legendre(int n, double *qx, double *qw){
+static int gauss_legendre(int n, double *qx, double *qw){
     gsl_integration_glfixed_table *table = gsl_integration_glfixed_table_alloc(n);
     if (table == NULL) return GSL_ENOMEM;
     
@@ -50,7 +50,7 @@ int gauss_legendre(int n, double *qx, double *qw){
     return status;
 }
 
-int invert_matrix(size_t n, double *a, double *inverse){
+static int invert_matrix(size_t n, double *a, double *inverse){
     gsl_matrix_view lu = gsl_matrix_view_array(a, n, n);
     gsl_matrix_view inv = gsl_matrix_view_array(inverse, n, n);
     gsl_permutation *perm = gsl_permutation_alloc(n);
@@ -68,7 +68,7 @@ int invert_matrix(size_t n, double *a, double *inverse){
     return status;
 }
 
-void make_mat(int np, double *x_node, double *M, double *M_inv, double *S){
+void make_mat(int np, double x_node[np], double M[np][np], double M_inv[np][np], double S[np][np]){
     int qn = np;
     double qx[qn], qw[qn];
     int status = gauss_legendre(qn, qx, qw);
@@ -76,6 +76,16 @@ void make_mat(int np, double *x_node, double *M, double *M_inv, double *S){
         fprintf(stderr, "Gauss-Legendre quadrature failed: %s\n", gsl_strerror(status));
         return;
     }
+
+    // Matrix should be initialized to 0
+    for (int i = 0; i < np; i++){
+        for (int j = 0; j < np; j++){
+            M[i][j] = 0.0;
+            S[i][j] = 0.0;
+        }
+    }    
+
+    // gauss_legendre method
     for (int i = 0; i < np; i++){
         for (int j = 0; j < np; j++){
             for (int k = 0; k < qn; k++){
@@ -92,7 +102,6 @@ void make_mat(int np, double *x_node, double *M, double *M_inv, double *S){
         return;
     }
 
-    
 }
 
 // void print_mat(int n, double mat[n][n]){

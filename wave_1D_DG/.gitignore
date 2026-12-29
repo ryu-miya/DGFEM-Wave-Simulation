@@ -1,16 +1,22 @@
 # outputs
-a.out
+build
 *.o
-*.dat
+run
+
+results
+results/frames
+results/h5
+resutls/movie
 *.png
 *.mp4
 *.csv
-run
-run_tmp.sh
 
+
+run
+run_miyabi.sh
 run.sh.o*
-movie/
-frames/
-data/
+run_miyabi.sh.o*
+
+wave.c
 
 

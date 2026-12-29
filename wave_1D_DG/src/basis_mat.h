@@ -4,5 +4,5 @@
 #include<string.h>
 
 void set_node(int np, double *x_node);
-void make_mat(int np, double *x_node, double *M, double *M_inv, double *S);
+void make_mat(int np, double x_node[np], double M[np][np], double M_inv[np][np], double S[np][np]);
 #endif

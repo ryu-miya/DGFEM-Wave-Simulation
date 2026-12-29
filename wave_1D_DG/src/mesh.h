@@ -9,9 +9,9 @@ typedef struct {
     double hmin;
 } Mesh;
 
-typedef enum {MESH_UNIFORM, MESH_CUSTOM, MESH_RANDOM} MeshType;
+typedef enum {MESH_UNIFORM, MESH_CUSTOM} MeshType;
 
-Mesh *create_mesh(int ne, double L, MeshType type);
+Mesh *create_mesh(int np, int ne, double L, MeshType type);
 void calc_coordinate(const Mesh *mesh, const double *x_node, double *x);
 void free_mesh(Mesh *mesh);
 

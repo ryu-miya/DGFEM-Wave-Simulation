@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv("conv.csv")
+df = pd.read_csv("results/conv.csv")
 fig, ax = plt.subplots()
 
 for p, g in df.groupby("p"):
@@ -9,6 +9,6 @@ for p, g in df.groupby("p"):
 
 fig.legend()
 
-fig.savefig("conv.png")
+fig.savefig("results/conv.png")
 
     

@@ -1,12 +1,17 @@
 CC = nvc
-CFLAGS = -O2 -Wall
-LDLIBS = -lm -lhdf5 -lgsl
+CFLAGS = -O2 -Wall -Isrc
+LDLIBS = -lhdf5 -lgsl -lgslcblas -lm
 
 SRC_DIR = src
 BUILD_DIR = build
 SRCS = $(wildcard $(SRC_DIR)/*.c)
-OBHS = $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(SRCS))
+OBJS = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 TARGET = run
+
+## module load nvidia
+## module load gsl/2.8
+## module load hdf5
+
 
 .PHONY: all clean
 all: $(TARGET)

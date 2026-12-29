@@ -1,7 +1,9 @@
 #include<stdio.h>
+#include<stdlib.h>
 #include<hdf5.h>
 #include"io.h"
-
+#include"params.h"
+#include"mesh.h"
 
 static void write_1d(hid_t loc, const char *name, int n, const void *data){
     hsize_t dims[1] = {(hsize_t)n};
