@@ -8,6 +8,8 @@
 int main(int argc, char **argv){
     int ne = (argc > 1) ? atoi(argv[1]) : 32;
     int p = (argc > 2) ? atoi(argv[2]) : 1;
+    char h5_filename[64];
+    h5_filename = (argc > 3) ? argv[3] : snprintf("results/data/gaussian1D_p%d_ne%d", )
     int np = p + 1;
 
     Params params = {.L = 1.0, .C = 340.0, .T = 0.2, .sigma = 0.05, .CFL = 0.2, .p = p};
@@ -62,9 +64,7 @@ int main(int argc, char **argv){
         }
     }
 
-    char filename[32];
-    snprintf(filename, sizeof filename, "gaussian1d_p%d_ne%d.h5", p, ne);
-    hid_t file = hdf_open(filename);
+    hid_t file = hdf_open(h5_filename);
     setup_snapshot(file, &params, mesh, x);
     analytical_sol(&params, ne*np, &x[0][0], t, &u_ana[0][0]);
     snapshot(file, mesh, step, t, u, u_ana);
